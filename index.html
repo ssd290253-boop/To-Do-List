@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskMaster - Workspace</title>
+  <!-- مكتبة الأيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- ربط ملف الـ CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1️⃣ الناف بار الثابت بقمة الصفحة -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <i class="fas fa-check-double logo-icon"></i>
+        <span>TaskMaster</span>
+      </div>
+
+      <div class="nav-actions">
+        <!-- زر التحويل بين الوضع الليلي والنهاري -->
+        <div class="theme-toggle">
+          <input type="checkbox" id="darkMode" />
+          <label for="darkMode" aria-label="Toggle Theme">
+            <i class="fas fa-sun"></i>
+            <i class="fas fa-moon"></i>
+          </label>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2️⃣ جسم التطبيق ملء الشاشة -->
+  <main class="main-wrapper">
+    
+    <!-- هيدر الترحيب العلوي -->
+    <header class="page-header">
+      <div class="welcome-block">
+        <span class="greeting-sub">Welcome back!</span>
+        <h1 class="greeting-main" id="greetingText">Good Morning</h1>
+        <p class="current-date" id="currentDate">Dec 15, 2026</p>
+      </div>
+    </header>
+
+    <!-- شبكة محتوى التطبيق الأساسية -->
+    <div class="app-grid">
+      
+      <!-- العمود الأول: حقول إدخال المهمة والتاريخ والوقت والتصنيف -->
+      <section class="card input-card">
+        <h2><i class="fas fa-plus-circle"></i> Add New Task</h2>
+        
+        <div class="input-form">
+          <!-- اسم المهمة -->
+          <div class="form-group">
+            <label for="taskInput"><i class="fas fa-pen"></i> Task Description *</label>
+            <input type="text" id="taskInput" placeholder="What needs to be done?" />
+          </div>
+
+          <!-- اختيار القسم/التصنيف -->
+          <div class="form-group">
+            <label for="taskCategory"><i class="fas fa-folder"></i> Category *</label>
+            <select id="taskCategory">
+              <option value="Study">📚 Study / مذاكرة</option>
+              <option value="Sports">⚽ Sports / رياضة</option>
+              <option value="Personal">🌱 Personal / حياة</option>
+              <option value="Work">💼 Work / عمل</option>
+            </select>
+          </div>
+
+          <!-- التاريخ والوقت -->
+          <div class="date-time-grid">
+            <div class="form-group">
+              <label for="taskDate"><i class="far fa-calendar-alt"></i> Date *</label>
+              <input type="date" id="taskDate" />
+            </div>
+            <div class="form-group">
+              <label for="taskTime"><i class="far fa-clock"></i> Time *</label>
+              <input type="time" id="taskTime" />
+            </div>
+          </div>
+
+          <button id="addButton" class="add-btn">
+            <i class="fas fa-plus"></i> Create Task
+          </button>
+        </div>
+
+        <!-- رسائل التنبيه -->
+        <div id="errorMsg" class="alert error" style="display: none;"></div>
+        <div id="successMsg" class="alert success" style="display: none;"></div>
+      </section>
+
+      <!-- العمود الثاني: عرض واستعراض وتصفية المهام -->
+      <section class="card tasks-card">
+        <div class="tasks-header">
+          <h2><i class="fas fa-list-check"></i> My Task List</h2>
+          
+          <div class="filter-controls">
+            <!-- فلتر الأقسام -->
+            <select id="categoryFilter" class="category-select-filter">
+              <option value="all">All Categories</option>
+              <option value="Study">📚 Study</option>
+              <option value="Sports">⚽ Sports</option>
+              <option value="Personal">🌱 Personal</option>
+              <option value="Work">💼 Work</option>
+            </select>
+
+            <!-- فلتر الحالة -->
+            <nav class="filter-tabs">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="active">Active</button>
+              <button class="filter-btn" data-filter="completed">Completed</button>
+            </nav>
+          </div>
+        </div>
+
+        <!-- قائمة عرض المهام -->
+        <div class="task-list-wrapper">
+          <ul id="taskList" class="task-list"></ul>
+        </div>
+
+        <!-- أزرار وعداد الفوتر الداخلي للبطاقة -->
+        <div class="card-footer-controls">
+          <span id="taskCount" class="task-count">0 tasks remaining</span>
+          <button id="clearCompletedBtn" class="clear-btn">Clear Completed</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 3️⃣ فوتر بأسفل الصفحة بالكامل -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3><i class="fas fa-check-double"></i> TaskMaster</h3>
+        <p>small steps every day make a big difference</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#taskInput"><i class="fas fa-plus"></i> Add Task</a>
+        <a href="#taskList"><i class="fas fa-tasks"></i> View Tasks</a>
+      </div>
+
+      <div class="footer-copyright">
+        <p>&copy; 2026 TaskMaster. Built with eng shahd saad</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
