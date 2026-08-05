@@ -1,6 +1,3 @@
-/* ========================================================
-   Variables - Warm Eye-Comfort Theme & High Accessibility
-   ======================================================== */
 :root {
   /* Light Theme */
   --bg-color: #F8F5F0;
@@ -220,7 +217,7 @@ body {
 
 .add-btn:hover { background-color: var(--primary-hover); }
 
-/* Tasks Filter Bar */
+/* Tasks Filter Bar & Search */
 .tasks-header {
   display: flex;
   justify-content: space-between;
@@ -228,6 +225,38 @@ body {
   margin-bottom: 20px;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.search-bar-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+  max-width: 250px;
+}
+
+.search-bar-wrapper input {
+  width: 100%;
+  padding: 8px 12px 8px 34px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.search-bar-wrapper input:focus {
+  border-color: var(--primary-accent);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 12px;
 }
 
 .filter-controls {
@@ -438,7 +467,32 @@ body {
   .app-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  html, body {
+    width: 100% !important;
+    overflow-x: hidden !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .main-wrapper {
+    width: 100% !important;
+    padding: 15px !important;
+    box-sizing: border-box !important;
+  }
+
+  .tasks-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .search-bar-wrapper {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
   .footer-container { flex-direction: column; text-align: center; }
   .date-time-grid { grid-template-columns: 1fr; }
   .filter-controls { flex-direction: column; width: 100%; }

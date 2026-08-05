@@ -12,6 +12,7 @@ const taskCount = document.getElementById('taskCount');
 const clearCompletedBtn = document.getElementById('clearCompletedBtn');
 const filterBtns = document.querySelectorAll('.filter-btn');
 const categoryFilter = document.getElementById('categoryFilter');
+const searchInput = document.getElementById('searchInput');
 const greetingText = document.getElementById('greetingText');
 const currentDateDisplay = document.getElementById('currentDate');
 
@@ -194,6 +195,7 @@ function createTaskElement(taskText, isCompleted = false, category = 'Study', du
     e.stopPropagation();
     li.remove();
     saveTasks();
+    applyFilter();
   });
 
   actionsContainer.appendChild(editBtn);
@@ -213,7 +215,6 @@ function addTask() {
   const dateVal = taskDate.value;
   const timeVal = taskTime.value;
 
-  // ⚠️ Strict Validation: Must provide Task Name + Date + Time!
   if (text === "" || dateVal === "" || timeVal === "") {
     errorMsg.textContent = "Please fill in all fields: Task Name, Date, and Time!";
     errorMsg.style.display = 'block';
@@ -245,20 +246,25 @@ function updateTaskCount() {
   taskCount.textContent = `${activeCount} task${activeCount === 1 ? '' : 's'} remaining`;
 }
 
-// Combined Filter Logic (Status + Category)
+// Combined Filter Logic (Status + Category + Search Query)
 function applyFilter() {
+  const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
   const items = taskList.querySelectorAll('.task-item');
+  
   items.forEach(item => {
     const isCompleted = item.querySelector('.task-checkbox').checked;
     const itemCategory = item.dataset.category;
+    const textElement = item.querySelector('.task-text');
+    const taskText = textElement ? textElement.textContent.toLowerCase() : '';
 
     const matchesStatus = (currentFilter === 'all') || 
                           (currentFilter === 'active' && !isCompleted) || 
                           (currentFilter === 'completed' && isCompleted);
 
     const matchesCategory = (currentCategoryFilter === 'all') || (itemCategory === currentCategoryFilter);
+    const matchesSearch = taskText.includes(query);
 
-    if (matchesStatus && matchesCategory) {
+    if (matchesStatus && matchesCategory && matchesSearch) {
       item.style.display = 'flex';
     } else {
       item.style.display = 'none';
@@ -284,6 +290,11 @@ if (categoryFilter) {
   });
 }
 
+// Search Input Listener
+if (searchInput) {
+  searchInput.addEventListener('input', applyFilter);
+}
+
 // Clear Completed Tasks
 clearCompletedBtn.addEventListener('click', () => {
   const items = taskList.querySelectorAll('.task-item');
@@ -293,6 +304,7 @@ clearCompletedBtn.addEventListener('click', () => {
     }
   });
   saveTasks();
+  applyFilter();
 });
 
 // Theme Management
